@@ -1,0 +1,27 @@
+{
+  "brand": "Acme Hotels",
+  "_note": "Synthetic example. Replace url/title/date/stats with real discovery output. Put engagement numbers in `stats` only if you have a real source for them.",
+  "items": [
+    {
+      "platform": "wechat",
+      "url": "https://example.com/wechat-article-1",
+      "title": "Acme Hotels 春季限定下午茶上线",
+      "date": "2026-03-20",
+      "stats": {"Reads": 501, "Likes": 26, "Comments": 68, "Shares": 38}
+    },
+    {
+      "platform": "weibo",
+      "url": "https://example.com/weibo-status-1",
+      "title": "#AcmeHotels# 节日福利来啦",
+      "date": "2026-02-10",
+      "stats": {"Reposts": 12, "Comments": 9, "Likes": 140}
+    },
+    {
+      "platform": "xiaohongshu",
+      "url": "https://example.com/xhs-note-1",
+      "title": "在 Acme Hotels 过了个完美周末",
+      "date": "2026-01-05",
+      "stats": {"Likes": 320, "Collects": 88, "Comments": 15}
+    }
+  ]
+}

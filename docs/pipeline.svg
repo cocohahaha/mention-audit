@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="150" viewBox="0 0 860 150" font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">
+  <rect width="860" height="150" fill="#f7f4ef"/>
+  <g>
+    <rect x="16" y="40" width="170" height="70" rx="12" fill="#fff" stroke="#e7e1d9"/>
+    <text x="101" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1714">1 · Discover</text>
+    <text x="101" y="93" text-anchor="middle" font-size="11.5" fill="#736b63">opencli / xhs / weibo / bili</text>
+
+    <rect x="226" y="40" width="170" height="70" rx="12" fill="#fff" stroke="#e7e1d9"/>
+    <text x="311" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1714">2 · Screenshot</text>
+    <text x="311" y="93" text-anchor="middle" font-size="11.5" fill="#736b63">full page + original link</text>
+
+    <rect x="436" y="40" width="170" height="70" rx="12" fill="#fff" stroke="#e7e1d9"/>
+    <text x="521" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1714">3 · OCR</text>
+    <text x="521" y="93" text-anchor="middle" font-size="11.5" fill="#736b63">Vision · text inside images</text>
+
+    <rect x="646" y="40" width="198" height="70" rx="12" fill="#1a1714"/>
+    <text x="745" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">4 · Report</text>
+    <text x="745" y="93" text-anchor="middle" font-size="11.5" fill="#cfc7bd">self-contained HTML</text>
+
+    <g fill="#FF4266">
+      <polygon points="190,75 210,75 210,70 222,77 210,84 210,79 190,79"/>
+      <polygon points="400,75 420,75 420,70 432,77 420,84 420,79 400,79"/>
+      <polygon points="610,75 630,75 630,70 642,77 630,84 630,79 610,79"/>
+    </g>
+  </g>
+  <text x="16" y="135" font-size="11" fill="#9a9085">mention-audit · capture evidence, OCR image text, one offline report</text>
+</svg>

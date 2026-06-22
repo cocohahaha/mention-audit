@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.cache/
+.DS_Store
+# generated artifacts
+report.html
+*.report.html
+shot_*.png
+*.png.jpg
+mention_audit_*/

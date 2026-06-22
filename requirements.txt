@@ -1,0 +1,4 @@
+# Screenshot engine (required for --engine playwright)
+playwright>=1.40
+# Optional: cross-platform image compression fallback when macOS `sips` is absent
+# Pillow>=10.0
