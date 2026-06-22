@@ -1,71 +1,49 @@
 # Discovery: brand keyword → targets.json
 
-`audit.py` consumes a `targets.json` list of posts. This doc shows how to build
-that list. Two routes — combine them as needed.
-
-## Route A — platform CLIs (fast, structured)
-
-```bash
-xhs    search "BRAND" --json     # Xiaohongshu  (uv tool install xiaohongshu-cli)
-weibo  search "BRAND" --json     # Weibo        (uv tool install kabi-weibo-cli)
-bili   search "BRAND" --json     # Bilibili     (uv tool install bilibili-cli)
-```
-
-Each returns structured results. Map the fields you need into one item:
-
-```jsonc
-{
-  "platform": "xiaohongshu",
-  "url":   "<permalink from result>",
-  "title": "<title/desc from result>",
-  "date":  "<publish date if present>",
-  "stats": { "Likes": 0, "Collects": 0, "Comments": 0 }   // only if real
-}
-```
-
-A small jq sketch (adapt field names to the actual CLI output):
+`discover.py` automates this — it runs the right tool per platform and writes a
+normalised `targets.json`. This doc explains what it does under the hood and how
+to extend or debug it.
 
 ```bash
-xhs search "BRAND" --json \
-  | jq '{brand:"BRAND", items:[.data[] | {platform:"xiaohongshu", url:.url, title:.title, date:.time}]}' \
-  > targets.json
+python3 discover.py --brand "BRAND" \
+  --platforms bilibili,xiaohongshu,weibo,douyin,zhihu,wechat \
+  --limit 10 --out targets.json
 ```
 
-## Route B — opencli (uses your logged-in Chrome)
+## What each adapter runs
 
-Best when a platform needs login to show full content, or when there is no
-dedicated CLI (Douyin, Tmall, brand sites).
+| platform | command | auth | notes |
+|----------|---------|------|-------|
+| bilibili | `bili search KW --type video -n N --json` | none | url built from `bvid` |
+| xiaohongshu | `xhs search KW --json` | login | `xhs login` after logging into the site |
+| weibo | `weibo search KW --json` | login | `weibo login` |
+| douyin | `opencli douyin search KW` | bridge + login | `opencli douyin login` |
+| zhihu | `opencli zhihu search KW` | bridge + login | `opencli zhihu login` |
+| wechat | `opencli weixin search KW` | bridge | Sogou WeChat search, no login |
 
-Built-in adapters:
+Each result is normalised to `{platform, url, title, date, stats}`. discover.py
+is tolerant of different JSON shapes (it digs through `data` / `items` / `list`
+envelopes and tries common field names), so when a CLI updates its output it
+usually keeps working. If a platform returns nothing, the per-platform note in
+discover.py's summary tells you whether it errored or needs login.
 
-```bash
-opencli list                       # see available site commands
-opencli xiaohongshu search "BRAND"
-opencli bilibili search "BRAND"
-```
+## Manual / advanced discovery with opencli
 
-Drive any search page manually:
+For a platform with no adapter, or to refine results, drive the page yourself:
 
 ```bash
 opencli browser audit open "https://s.weibo.com/weibo?q=BRAND"
 opencli browser audit scroll down --amount 2000
-opencli browser audit extract           # pull structured items from the page
-opencli browser audit state             # list interactive elements / links
+opencli browser audit extract            # pull structured items
+opencli browser analyze "https://www.douyin.com/search/BRAND"   # anti-bot posture + best pattern
 ```
 
-`opencli browser analyze <url>` tells you the anti-bot posture and the best
-extraction pattern for a site you have not adapted yet.
+Then map the output into items and append them to `targets.json`.
 
 ## Engagement numbers
 
-Search results and screenshots do **not** carry reliable read/like counts for
-every platform (WeChat read counts especially). Fill `stats` only from a real
-source — the platform UI while logged in, or a data vendor — and note that
-source. Leaving `stats` out is better than guessing.
-
-## Then build
-
-```bash
-python3 audit.py --targets targets.json --out report.html              # public pages
-python3 audit.py --targets targets.json --out report.html --engine opencli   # login-walled
-```
+Search results do not carry reliable read/like counts for every platform
+(WeChat read counts especially). discover.py only fills `stats` from fields the
+tool actually returns. Anything else must come from a real source (the platform
+UI while logged in, or a data vendor) and be labelled. Leaving `stats` out is
+better than guessing.

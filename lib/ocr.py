@@ -12,7 +12,7 @@ import tempfile
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _SWIFT = os.path.join(_HERE, "ocr.swift")
-_BIN = os.path.join(tempfile.gettempdir(), "mention_audit_ocr")
+_BIN = os.path.join(tempfile.gettempdir(), "social_mention_ocr")
 
 
 def available() -> bool:

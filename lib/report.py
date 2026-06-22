@@ -170,7 +170,7 @@ def build_report(brand, items, generated_label=""):
 </div>
 <div class="tabs">{''.join(tabs)}</div>
 {grid}
-<footer>本报告由 mention-audit 生成，截图为整页快照，互动数据需在 targets.json 中提供并标注来源。
+<footer>本报告由 social-mention 生成，截图为整页快照，互动数据需在 targets.json 中提供并标注来源。
 所有图片以 base64 内嵌，文件自包含、可离线查看。</footer>
 </div>
 <script>{_JS}</script>

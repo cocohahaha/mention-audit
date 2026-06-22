@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mention-audit — turn a list of social posts into a self-contained audit report.
+"""social-mention — turn a list of social posts into a self-contained audit report.
 
 Pipeline per item:  capture full-page screenshot -> OCR the screenshot ->
 detect the brand mention (title + image text) -> embed as base64 JPEG ->
@@ -88,7 +88,7 @@ def _highlight(text, brand):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Build a mention-audit HTML report.")
+    ap = argparse.ArgumentParser(description="Build a social-mention HTML report.")
     ap.add_argument("--targets", required=True, help="targets.json input")
     ap.add_argument("--out", default="report.html", help="output HTML path")
     ap.add_argument("--engine", choices=["playwright", "opencli"], default="playwright",
@@ -111,7 +111,7 @@ def main():
         print("[warn] OCR unavailable (needs macOS + swiftc); continuing without it.",
               file=sys.stderr)
 
-    workdir = tempfile.mkdtemp(prefix="mention_audit_")
+    workdir = tempfile.mkdtemp(prefix="social_mention_")
     print(f"Brand: {brand!r} · {len(items)} items · engine={args.engine} · OCR="
           f"{'off' if args.no_ocr else ('on' if ocrlib.available() else 'unavailable')}")
 

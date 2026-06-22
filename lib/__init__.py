@@ -1,1 +1,1 @@
-"""mention-audit core library."""
+"""social-mention core library."""
